@@ -61,7 +61,12 @@ def test_relative_figure_in_percentage_points(closes):
 
 def test_event_figure_marks_day_0():
     study = pd.DataFrame(
-        {"asset": [0.0, 0.06], "expected": [0.0, 0.01], "abnormal": [0.0, 0.05], "car": [0.0, 0.05]},
+        {
+            "asset": [0.0, 0.06],
+            "expected": [0.0, 0.01],
+            "abnormal": [0.0, 0.05],
+            "car": [0.0, 0.05],
+        },
         index=pd.RangeIndex(-1, 1, name="relative_day"),
     )
 
