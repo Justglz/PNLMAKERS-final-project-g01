@@ -15,7 +15,7 @@ sudo apt install -y git curl python3.12 python3.12-venv
 sudo useradd --system --no-create-home --shell /usr/sbin/nologin svc-dash
 
 # 3. Code and dependencies
-sudo git clone https://github.com/Justglz/PNLMAKERS-final-project.git /opt/dashboard
+sudo git clone https://github.com/Justglz/PNLMAKERS-final-project-g01.git /opt/dashboard
 cd /opt/dashboard
 sudo python3.12 -m venv .venv
 sudo .venv/bin/pip install -r requirements.txt

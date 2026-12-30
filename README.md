@@ -1,8 +1,8 @@
-# Market Monitor
+# MarketPulse
 
-A Dash dashboard about the video game industry. It follows Take-Two, Ubisoft, Nintendo and
-Sony, and compares them with the Nasdaq 100. The main question: how do game releases,
-especially GTA VI (19 November 2026), move these stocks?
+A Dash dashboard about the video game industry. It follows two stocks, Take-Two and Sony,
+and compares them with the Nasdaq 100. The main question: how do game releases, especially
+GTA VI (19 November 2026), move these stocks?
 
 Final project for the Linux, Git & Python course, by team PNLMAKERS.
 
@@ -14,8 +14,8 @@ You need Linux, Git, Python 3.12 and its `venv` module.
 On Ubuntu 24.04: `sudo apt install git python3.12 python3.12-venv`.
 
 ```bash
-git clone https://github.com/Justglz/PNLMAKERS-final-project.git
-cd PNLMAKERS-final-project
+git clone https://github.com/Justglz/PNLMAKERS-final-project-g01.git
+cd PNLMAKERS-final-project-g01
 ./scripts/run.sh
 ```
 
@@ -60,8 +60,6 @@ All prices will go through one function, whatever the source:
 | Company | Yahoo ticker | Currency |
 | --- | --- | --- |
 | Take-Two Interactive | `TTWO` | USD |
-| Ubisoft | `UBI.PA` | EUR |
-| Nintendo | `7974.T` | JPY |
 | Sony (ADR) | `SONY` | USD |
 | Nasdaq 100 (benchmark) | `^NDX` | USD |
 
@@ -120,11 +118,12 @@ Then create the tag:
 ```bash
 git switch main
 git pull --ff-only
-git tag -a v1.0.0 -m "Market Monitor v1.0.0"
+git tag -a v1.0.0 -m "MarketPulse v1.0.0"
 git push origin v1.0.0
 ```
 
-Finally, on GitHub: Releases > Draft a new release > choose `v1.0.0` > Publish release.
+The CI runs all the checks on the tag, then publishes the release on GitHub with an archive
+of the code.
 
 ## Team
 

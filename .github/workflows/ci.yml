@@ -46,4 +46,19 @@ jobs:
         run: |
           ./scripts/run.sh &
           curl --fail --silent --show-error --retry 60 --retry-delay 2 \
-            --retry-connrefused http://127.0.0.1:8050 | grep "Market Monitor"
+            --retry-connrefused http://127.0.0.1:8050 | grep "MarketPulse"
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: smoke
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the archive
+        run: git archive --prefix=marketpulse/ --output=marketpulse-${{ github.ref_name }}.tar.gz HEAD
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" marketpulse-*.tar.gz --verify-tag --generate-notes
