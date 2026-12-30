@@ -24,6 +24,13 @@ def test_sharpe_by_hand():
     assert sharpe(series([0.01, 0.03])) == pytest.approx(math.sqrt(2) * math.sqrt(252))
 
 
+def test_sharpe_with_a_risk_free_rate():
+    # rf = 25.2 % per year, so 0.001 per day: mean excess return = 0.02 - 0.001 = 0.019
+    expected = 0.019 / (0.01 * math.sqrt(2)) * math.sqrt(252)
+
+    assert sharpe(series([0.01, 0.03]), rf=0.252) == pytest.approx(expected)
+
+
 def test_sharpe_error_if_no_volatility():
     with pytest.raises(ValueError):
         sharpe(series([0.0, 0.0, 0.0]))
@@ -49,10 +56,12 @@ def test_drawdown_error_if_no_price():
 
 
 def test_beta_by_hand():
+    # cov(asset, index) = 0.000283 and var(index) = 0.000633, so beta = 17 / 38 = 0.447
+    # a wrong formula std(asset) / std(index) would give about 0.607
+    asset = series([0.02, -0.01, 0.01])
     bench = series([0.01, -0.02, 0.03])
-    asset = bench * 2
 
-    assert beta(asset, bench) == pytest.approx(2.0)
+    assert beta(asset, bench) == pytest.approx(17 / 38)
 
 
 def test_beta_error_if_index_does_not_move():
