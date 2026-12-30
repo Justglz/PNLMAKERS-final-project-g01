@@ -39,7 +39,7 @@ The three series trade on the same days and in the same currency, so they are ea
 
 ## Data
 
-- **Source:** Yahoo Finance. Bloomberg is optional, only if we get access to a terminal.
+- **Source:** Yahoo Finance. Bloomberg is not included.
 - **Period:** one year by default. The study of GTA VI uses a longer history.
 - **Frequency:** daily.
 - **Fields:** open, high, low, close and volume.
@@ -56,15 +56,18 @@ Indicators for each stock and for the index:
 - last price and its date
 - performance over the period
 - annualised volatility and Sharpe ratio
-- for the two stocks, the difference with the Nasdaq 100
+- maximum loss from a top
+- for the two stocks, the difference with the Nasdaq 100 and the beta
 
 Charts:
 
 - the three series in base 100
 - the performance of each stock minus the performance of the index
+- the drawdown, which is the loss from the last top
 - the effect of an event, with GTA VI selected by default
 
-The user can choose the stocks, the period and the event. A clear message appears if data is missing.
+The user can choose the stocks, the period and the event, and hide the events on the main chart.
+A clear message appears if data is missing.
 
 ## Backlog
 
@@ -79,7 +82,7 @@ All tasks are in the [issues](https://github.com/Justglz/PNLMAKERS-final-project
 | Returns, base 100 and comparison | Florian | Aaron | #10 |
 | Event study and charts | Florian | Aaron | #12 |
 | Dashboard | Aaron | Justin | #14 |
-| Final version | Aaron | Justin | To open |
+| Final version | Aaron | Florian | #18 |
 
 ## Run and test
 
@@ -95,7 +98,7 @@ ruff check .
 | Risk | What we do |
 | --- | --- |
 | Yahoo Finance does not respond or changes its format | Check the data, keep a local copy |
-| No access to Bloomberg | The project works without it |
+| No access to Bloomberg | The project works without it, with Yahoo Finance only |
 | Sony depends on many other things than GTA VI | Say it clearly in the results |
 | One event does not prove a cause | Present the result as an observation |
 
