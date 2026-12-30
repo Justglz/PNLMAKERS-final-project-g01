@@ -5,6 +5,7 @@ and compares them with the Nasdaq 100. The main question: how do game releases, 
 GTA VI (19 November 2026), move these stocks?
 
 Final project for the Linux, Git & Python course, by team PNLMAKERS.
+The choices behind the project are in [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md).
 
 > Work in progress: the base of the project is ready. Data, analytics and charts come next.
 
@@ -130,6 +131,6 @@ of the code.
 | Member | Part |
 | --- | --- |
 | Justin | Project base, CI and deployment |
-| Kilian | Data |
+| Killian | Data |
 | Flo | Analytics and charts |
 | Aaron | Dashboard and final version |
