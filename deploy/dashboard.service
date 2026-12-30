@@ -1,5 +1,5 @@
 [Unit]
-Description=Market Monitor dashboard
+Description=MarketPulse dashboard
 Wants=network-online.target
 After=network-online.target
 
