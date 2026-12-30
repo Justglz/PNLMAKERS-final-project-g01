@@ -14,18 +14,20 @@ from src.app import view
     Output("relative-chart", "figure"),
     Output("drawdown-chart", "figure"),
     Input("period", "value"),
+    Input("stocks", "value"),
     Input("show-events", "value"),
     Input("refresh", "n_intervals"),
 )
-def update_overview(months, show_events, _):
-    """Everything that depends on the period."""
-    market = view.load_market(view.TICKERS)
+def update_overview(months, stocks, show_events, _):
+    """Everything that depends on the period and the chosen stocks."""
+    tickers = view.with_benchmark(stocks)
+    market = view.load_market(tickers)
     closes = view.select_period(market, months)
     events = load_events() if show_events else None
     return (
         view.status(market),
         view.period_text(closes),
-        view.cards(market, closes),
+        view.cards(tickers, market, closes),
         view.price_chart(closes, events),
         view.relative_chart(closes),
         view.drawdown_chart(closes),

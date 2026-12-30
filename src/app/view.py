@@ -34,6 +34,11 @@ class Market:
 # --- Data ---
 
 
+def with_benchmark(stocks: list[str]) -> list[str]:
+    """The chosen stocks and the index, always in the same order."""
+    return [ticker for ticker in TICKERS if ticker in stocks or ticker == BENCHMARK.yahoo]
+
+
 def load_market(tickers: list[str]) -> Market:
     """Get the prices of each ticker. One failure does not stop the others."""
     # In parallel: if Yahoo is slow, we wait for one ticker and not for the sum of the three.
@@ -134,8 +139,8 @@ def _percent(value: float) -> str:
 # --- Cards ---
 
 
-def cards(market: Market, closes: pd.DataFrame) -> list[html.Article]:
-    return [_card(ticker, market, closes) for ticker in TICKERS]
+def cards(tickers: list[str], market: Market, closes: pd.DataFrame) -> list[html.Article]:
+    return [_card(ticker, market, closes) for ticker in tickers]
 
 
 def _card(ticker: str, market: Market, closes: pd.DataFrame) -> html.Article:
