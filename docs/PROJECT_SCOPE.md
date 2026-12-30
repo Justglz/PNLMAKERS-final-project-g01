@@ -77,7 +77,7 @@ All tasks are in the [issues](https://github.com/Justglz/PNLMAKERS-final-project
 | Project scope | Killian | Florian | #6 |
 | Data layer | Killian | Florian | #7 |
 | Returns, base 100 and comparison | Florian | Aaron | #10 |
-| Event study and charts | Florian | Aaron | To open |
+| Event study and charts | Florian | Aaron | #12 |
 | Dashboard | Aaron | Justin | To open |
 | Final version | Aaron | Justin | To open |
 
