@@ -1,3 +1,4 @@
+import threading
 from datetime import date
 
 import pandas as pd
@@ -77,3 +78,14 @@ def test_other_errors_are_not_tried_again(fake_yahoo):
         yahoo.YahooSource().history("WRONG", START, END)
 
     assert len(calls) == 1
+
+
+def test_a_download_that_hangs_is_stopped(monkeypatch):
+    end_of_test = threading.Event()
+    monkeypatch.setattr(yahoo, "_download", lambda *_: end_of_test.wait())
+    monkeypatch.setattr(yahoo, "MAX_WAIT_S", 0.05)
+
+    with pytest.raises(SourceError, match="too long"):
+        yahoo.YahooSource().history("TTWO", START, END)
+
+    end_of_test.set()
