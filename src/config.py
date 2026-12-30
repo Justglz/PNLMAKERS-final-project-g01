@@ -17,8 +17,6 @@ BENCHMARK = Instrument("^NDX", "NDX Index", "Nasdaq 100", "USD")
 
 INSTRUMENTS = [
     Instrument("TTWO", "TTWO US Equity", "Take-Two Interactive", "USD"),
-    Instrument("UBI.PA", "UBI FP Equity", "Ubisoft", "EUR"),
-    Instrument("7974.T", "7974 JT Equity", "Nintendo", "JPY"),
     Instrument("SONY", "SONY US Equity", "Sony (ADR)", "USD"),
 ]
 

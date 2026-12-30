@@ -1,8 +1,8 @@
 # MarketPulse
 
-A Dash dashboard about the video game industry. It follows Take-Two, Ubisoft, Nintendo and
-Sony, and compares them with the Nasdaq 100. The main question: how do game releases,
-especially GTA VI (19 November 2026), move these stocks?
+A Dash dashboard about the video game industry. It follows two stocks, Take-Two and Sony,
+and compares them with the Nasdaq 100. The main question: how do game releases, especially
+GTA VI (19 November 2026), move these stocks?
 
 Final project for the Linux, Git & Python course, by team PNLMAKERS.
 
@@ -60,8 +60,6 @@ All prices will go through one function, whatever the source:
 | Company | Yahoo ticker | Currency |
 | --- | --- | --- |
 | Take-Two Interactive | `TTWO` | USD |
-| Ubisoft | `UBI.PA` | EUR |
-| Nintendo | `7974.T` | JPY |
 | Sony (ADR) | `SONY` | USD |
 | Nasdaq 100 (benchmark) | `^NDX` | USD |
 
