@@ -7,7 +7,7 @@ GTA VI (19 November 2026), move these stocks?
 Final project for the Linux, Git & Python course, by team PNLMAKERS.
 The choices behind the project are in [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md).
 
-> Work in progress: the base of the project is ready. Data, analytics and charts come next.
+![The MarketPulse dashboard](docs/dashboard.png)
 
 ## Quick start
 
@@ -52,11 +52,13 @@ Ruff checks the formatting, and every pull request is read by another team membe
 
 ## Data sources
 
-All prices will go through one function, whatever the source:
+All prices go through one function, `get_prices`:
 
-1. Bloomberg, if a terminal is available
+1. The saved prices, if they are less than 15 minutes old
 2. Yahoo Finance
-3. Local copies, if the other sources do not respond
+3. The older saved prices, if Yahoo Finance does not respond. A banner says it.
+
+Bloomberg is not included.
 
 | Company | Yahoo ticker | Currency |
 | --- | --- | --- |
@@ -90,17 +92,44 @@ with one approval and a green CI.
 On a server, the dashboard runs with gunicorn as a systemd service.
 See [deploy/README.md](deploy/README.md).
 
-## Screenshot
-
-To be added.
-
 ## Results
 
-To be added.
+Prices from Yahoo Finance, retrieved on 30 December 2026.
+
+Over one year, from 30 December 2025 to 30 December 2026:
+
+| | Performance | Difference with the Nasdaq 100 | Volatility | Sharpe ratio |
+| --- | --- | --- | --- | --- |
+| Take-Two | -20.2 % | -28.4 points | 38.9 % | -0.39 |
+| Sony (ADR) | +2.6 % | -5.6 points | 29.2 % | 0.23 |
+| Nasdaq 100 | +8.2 % | | 24.3 % | 0.45 |
+
+Around GTA VI, we look at the abnormal return: the return of the stock minus the return
+expected from the Nasdaq 100.
+
+| Day | Take-Two | Sony (ADR) |
+| --- | --- | --- |
+| 2 May 2025, first delay | -7.9 % | -1.2 % |
+| 7 November 2025, second delay | -8.0 % | -1.8 % |
+| 18 November 2026, first reviews | +6.3 % | -0.1 % |
+| 19 November 2026, release | -3.4 % | +1.6 % |
+
+- Take-Two moved much more than Sony on the news about GTA VI.
+- Take-Two rose on the day of the reviews and fell on the day of the release. The good news may
+  have been in the price already, but our data cannot prove it.
+- A successful game did not make a good year: Take-Two stays far behind the Nasdaq 100.
+
+![Abnormal return of Take-Two around the release](docs/event.png)
 
 ## Limits
 
-To be added.
+- One event does not prove a cause. Other news can come out on the same days.
+- The reviews and the release are one day apart, so their effects are mixed.
+- We did not run a statistical test on the abnormal returns.
+- Sony depends on many other things than GTA VI, for example the yen.
+- The Sharpe ratio uses a risk-free rate of 0 %.
+- Yahoo Finance is free and can stop responding. The first start needs Internet.
+- Prices are daily. During the trading day, the last one is not final.
 
 ## Release
 
