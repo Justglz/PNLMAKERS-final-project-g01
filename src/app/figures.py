@@ -9,6 +9,9 @@ from src.analytics.returns import rebase
 COLORS = {"TTWO": "#1f77b4", "SONY": "#d62728", "^NDX": "#7f7f7f"}
 OTHER_COLOR = "#2ca02c"
 
+# Labels of events are put on 3 heights in turn, so that close dates can still be read
+LABEL_HEIGHTS = [1.0, 0.92, 0.84]
+
 
 def _color(ticker: str) -> str:
     return COLORS.get(ticker, OTHER_COLOR)
@@ -36,20 +39,20 @@ def price_figure(closes: pd.DataFrame, events: pd.DataFrame | None = None) -> go
 
     if events is not None:
         first, last = closes.index[0], closes.index[-1]
-        for event in events.itertuples():
-            if first <= event.date <= last:
-                figure.add_vline(x=event.date, line_dash="dot", line_color="black")
-                figure.add_annotation(
-                    x=event.date,
-                    y=1,
-                    yref="paper",
-                    text=event.label,
-                    showarrow=False,
-                    textangle=-90,
-                    xanchor="right",
-                    yanchor="top",
-                    font_size=10,
-                )
+        shown = [event for event in events.itertuples() if first <= event.date <= last]
+        for number, event in enumerate(shown):
+            figure.add_vline(x=event.date, line_dash="dot", line_color="black")
+            figure.add_annotation(
+                x=event.date,
+                y=LABEL_HEIGHTS[number % len(LABEL_HEIGHTS)],
+                yref="paper",
+                text=event.label,
+                showarrow=False,
+                xanchor="left",
+                yanchor="top",
+                font_size=10,
+                bgcolor="rgba(255, 255, 255, 0.8)",
+            )
 
     figure.update_layout(title=title, xaxis_title="Date", yaxis_title="Base 100 (first day = 100)")
     return figure

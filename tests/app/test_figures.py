@@ -41,6 +41,16 @@ def test_price_figure_only_shows_events_in_the_period(closes):
     assert [note.text for note in figure.layout.annotations] == ["First reviews"]
 
 
+def test_close_events_have_labels_at_different_heights(closes):
+    events = pd.DataFrame(
+        {"date": pd.to_datetime(["2026-11-18", "2026-11-19"]), "label": ["Reviews", "Release"]}
+    )
+
+    heights = [note.y for note in price_figure(closes, events).layout.annotations]
+
+    assert heights[0] != heights[1]
+
+
 def test_relative_figure_in_percentage_points(closes):
     relatives = pd.DataFrame({"TTWO": [0.0, 0.05]}, index=closes.index[:2])
 
@@ -51,12 +61,7 @@ def test_relative_figure_in_percentage_points(closes):
 
 def test_event_figure_marks_day_0():
     study = pd.DataFrame(
-        {
-            "asset": [0.0, 0.06],
-            "expected": [0.0, 0.01],
-            "abnormal": [0.0, 0.05],
-            "car": [0.0, 0.05],
-        },
+        {"asset": [0.0, 0.06], "expected": [0.0, 0.01], "abnormal": [0.0, 0.05], "car": [0.0, 0.05]},
         index=pd.RangeIndex(-1, 1, name="relative_day"),
     )
 
