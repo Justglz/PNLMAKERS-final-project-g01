@@ -1,0 +1,23 @@
+[Unit]
+Description=Market Monitor dashboard
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=svc-dash
+WorkingDirectory=/opt/dashboard
+
+# systemd creates /var/cache/dashboard, owned by svc-dash.
+CacheDirectory=dashboard
+Environment=CACHE_DIR=/var/cache/dashboard
+Environment=XDG_CACHE_HOME=/var/cache/dashboard
+
+# Optional settings. The leading "-" means the file can be missing.
+EnvironmentFile=-/etc/dashboard.env
+
+ExecStart=/opt/dashboard/.venv/bin/gunicorn --bind 127.0.0.1:8050 --workers 2 --no-control-socket src.app.main:server
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
