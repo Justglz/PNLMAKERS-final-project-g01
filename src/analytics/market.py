@@ -1,4 +1,4 @@
-"""Put several price series on the same dates."""
+"""Put several price series on the same dates and compare a stock with the index."""
 
 import pandas as pd
 
@@ -22,3 +22,21 @@ def align(closes: dict[str, pd.Series]) -> pd.DataFrame:
     if frame.empty:
         raise ValueError("no common date between the series")
     return frame
+
+
+def beta(asset_returns: pd.Series, bench_returns: pd.Series) -> float:
+    """How much the stock moves when the index moves: cov(asset, bench) / var(bench).
+
+    Uses daily returns of aligned series. A beta of 1.5 means the stock moves on average
+    1.5 % when the index moves 1 %.
+    Raise ValueError if the series are not aligned, have less than 2 returns,
+    or if the index does not move at all.
+    """
+    if not asset_returns.index.equals(bench_returns.index):
+        raise ValueError("the series are not aligned, use align() first")
+    if len(asset_returns) < 2:
+        raise ValueError("at least 2 returns are needed")
+    variance = bench_returns.var(ddof=1)
+    if variance < 1e-12:
+        raise ValueError("the index does not move, the beta is not defined")
+    return float(asset_returns.cov(bench_returns) / variance)
