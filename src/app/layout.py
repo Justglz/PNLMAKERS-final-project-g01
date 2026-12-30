@@ -48,6 +48,13 @@ def _header() -> html.Header:
             html.P(f"{stocks} compared with the {BENCHMARK.name}, {BENCHMARK.yahoo}."),
             html.Label("Period", htmlFor="period"),
             dcc.RadioItems(id="period", options=PERIODS, value=12, inline=True),
+            html.Label("Stocks", htmlFor="stocks"),
+            dcc.Checklist(
+                id="stocks",
+                options={item.yahoo: item.name for item in INSTRUMENTS},
+                value=[item.yahoo for item in INSTRUMENTS],
+                inline=True,
+            ),
         ]
     )
 

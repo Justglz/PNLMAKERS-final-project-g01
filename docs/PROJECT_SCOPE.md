@@ -64,7 +64,7 @@ Charts:
 - the performance of each stock minus the performance of the index
 - the effect of an event, with GTA VI selected by default
 
-The user can choose the period and the event. A clear message appears if data is missing.
+The user can choose the stocks, the period and the event. A clear message appears if data is missing.
 
 ## Backlog
 
