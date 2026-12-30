@@ -76,7 +76,7 @@ All tasks are in the [issues](https://github.com/Justglz/PNLMAKERS-final-project
 | MarketPulse name and release job | Justin | Killian | #4 |
 | Project scope | Killian | Florian | #6 |
 | Data layer | Killian | Florian | #7 |
-| Returns, base 100 and comparison | Florian | Aaron | To open |
+| Returns, base 100 and comparison | Florian | Aaron | #10 |
 | Event study and charts | Florian | Aaron | To open |
 | Dashboard | Aaron | Justin | To open |
 | Final version | Aaron | Justin | To open |
